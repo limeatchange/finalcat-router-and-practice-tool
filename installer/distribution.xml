@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Finalcat Router</title>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <background-darkAqua file="background.png" mime-type="image/png" alignment="bottomleft" scaling="none"/>
+    <background file="background.png" mime-type="image/png" alignment="bottomleft" scaling="none"/>
+    <options customize="always" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true" enable_currentUserHome="false" enable_anywhere="false"/>
+    <allowed-os-versions><os-version min="13.0"/></allowed-os-versions>
+    <choices-outline>
+        <line choice="router"/>
+        <line choice="hu"/>
+        <line choice="en"/>
+    </choices-outline>
+    <choice id="router" title="Finalcat Router" enabled="false" selected="true"><pkg-ref id="com.finalcat.router.pkg"/></choice>
+    <!-- Each choice follows the other one, so they act like radio buttons. -->
+    <choice id="hu" title="Magyar" description="Az app magyar nyelven indul. Később a Beállításokban módosítható."
+            start_selected="true" selected="!choices['en'].selected">
+        <pkg-ref id="com.finalcat.router.language.hu.pkg"/>
+    </choice>
+    <choice id="en" title="English" description="The app starts in English. You can change this later in Settings."
+            start_selected="false" selected="!choices['hu'].selected">
+        <pkg-ref id="com.finalcat.router.language.en.pkg"/>
+    </choice>
+    <pkg-ref id="com.finalcat.router.pkg" version="@VERSION@">router.pkg</pkg-ref>
+    <pkg-ref id="com.finalcat.router.language.hu.pkg" version="@VERSION@">language-hu.pkg</pkg-ref>
+    <pkg-ref id="com.finalcat.router.language.en.pkg" version="@VERSION@">language-en.pkg</pkg-ref>
+</installer-gui-script>

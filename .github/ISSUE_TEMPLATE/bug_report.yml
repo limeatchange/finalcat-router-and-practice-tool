@@ -1,0 +1,23 @@
+name: Bug report / Hibajelentés
+description: Something does not work / Valami nem működik
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Mi történt?
+      description: Include the status text at the bottom of the window. / Írd be az ablak alján látható szöveget is.
+    validations:
+      required: true
+  - type: input
+    id: devices
+    attributes:
+      label: Input and output device, buffer / Bemenet, kimenet, buffer
+      placeholder: Fractal FM3 → Scarlett 2i2, 64
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: App and macOS version / App- és macOS-verzió
+    validations:
+      required: true

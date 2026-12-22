@@ -1,0 +1,18 @@
+# Changelog
+
+## 1.2.0
+
+- Fixed: the meters could stutter. They are now drawn on their own thread at 60 updates a second, and Momentary and Short Term move 40 times a second instead of 10.
+- Added: English. Choose Hungarian or English in the installer, and change it any time in Settings (⌘,).
+- Added: metronome (⌘K) with 12 time signatures, 30–300 BPM, tap tempo, subdivisions, 8 click sounds, and monophonic or polyphonic clicks.
+- Added: project files for GitHub.
+
+## 1.1.0
+
+- Added: level meter window (⌘L) with BS.1770 loudness, LRA, VU, PPM and true peak.
+- Added: About window with the version number.
+- Settings, including the plug-in's own state, are saved on quit.
+
+## 1.0.0
+
+- First version: routes any audio input to any audio output, with an optional Audio Unit effect. Installer and uninstaller.
