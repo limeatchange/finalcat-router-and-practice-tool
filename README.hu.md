@@ -23,7 +23,9 @@ Kis macOS app, amely egy audio bemenet jelét egy audio kimenetre küldi. Bedugs
 
 macOS 13 vagy újabb kell hozzá, Apple silicon vagy Intel gépen.
 
-Nyisd meg a `Finalcat-Router-<verzió>.pkg` fájlt, és kövesd a lépéseket. Az app ide kerül: `/Applications/Finalcat Router`. Első indításkor a macOS mikrofon-hozzáférést kér; engedélyezd, mert ez minden audio bemenetre vonatkozik.
+**[A Finalcat-Router-1.2.0.pkg letöltése](https://github.com/limeatchange/finalcat-router-and-practice-tool/raw/main/download/Finalcat-Router-1.2.0.pkg)**
+
+Nyisd meg, és kövesd a lépéseket. Az app ide kerül: `/Applications/Finalcat Router`. Első indításkor a macOS mikrofon-hozzáférést kér; engedélyezd, mert ez minden audio bemenetre vonatkozik.
 
 A csomag nincs Apple Developer ID-val aláírva. Ha a macOS blokkolja a letöltött példányt, a Rendszerbeállítások → Adatvédelem és biztonság oldalon engedélyezheted.
 
@@ -41,11 +43,24 @@ Eltávolítás: `Uninstall Finalcat Router`, ugyanabban a mappában.
 
 ## Fordítás
 
-```sh
-./build.sh
-```
+Csak akkor kell, ha magad akarod elkészíteni a telepítőt. A Terminálban:
 
-Az Xcode Command Line Tools kell hozzá. A telepítő a `dist/` mappába kerül. A működés leírása az [angol README-ben](README.md#how-it-works) van.
+1. Telepítsd az Xcode Command Line Toolst, ha még nincs meg:
+   ```sh
+   xcode-select --install
+   ```
+2. Töltsd le a kódot, és fordítsd le:
+   ```sh
+   git clone https://github.com/limeatchange/finalcat-router-and-practice-tool.git
+   cd finalcat-router-and-practice-tool
+   bash build.sh
+   ```
+3. Nyisd meg a telepítőt:
+   ```sh
+   open dist/Finalcat-Router-1.2.0.pkg
+   ```
+
+A telepítő a `dist/` mappába kerül. A működés leírása az [angol README-ben](README.md#how-it-works) van.
 
 ## Licenc
 

@@ -23,7 +23,9 @@ A small macOS app that sends one audio input to one audio output. Plug in a USB 
 
 You need macOS 13 or later, on Apple silicon or Intel.
 
-Open `Finalcat-Router-<version>.pkg` and follow the steps. The app goes to `/Applications/Finalcat Router`. On first launch macOS asks for microphone access; allow it, because that covers every audio input.
+**[Download Finalcat-Router-1.2.0.pkg](https://github.com/limeatchange/finalcat-router-and-practice-tool/raw/main/download/Finalcat-Router-1.2.0.pkg)**
+
+Open it and follow the steps. The app goes to `/Applications/Finalcat Router`. On first launch macOS asks for microphone access; allow it, because that covers every audio input.
 
 The package is not signed with an Apple Developer ID. If macOS blocks a downloaded copy, open System Settings → Privacy & Security and choose Open Anyway.
 
@@ -41,11 +43,24 @@ To remove it, open `Uninstall Finalcat Router` in the same folder.
 
 ## Build
 
-```sh
-./build.sh
-```
+You only need this if you want to build the installer yourself. In Terminal:
 
-You need the Xcode Command Line Tools. The script runs the tests and writes the installer to `dist/`. To sign it, set `SIGN_APP` and `SIGN_PKG` to your Developer ID certificate names.
+1. Install the Xcode Command Line Tools, if you don't have them:
+   ```sh
+   xcode-select --install
+   ```
+2. Get the code and build:
+   ```sh
+   git clone https://github.com/limeatchange/finalcat-router-and-practice-tool.git
+   cd finalcat-router-and-practice-tool
+   bash build.sh
+   ```
+3. Open the installer:
+   ```sh
+   open dist/Finalcat-Router-1.2.0.pkg
+   ```
+
+The script runs the tests and writes the installer to `dist/`. To sign it, set `SIGN_APP` and `SIGN_PKG` to your Developer ID certificate names.
 
 Pushing a tag such as `v1.2.0` to GitHub makes the workflow build the installer and attach it to a draft release.
 
