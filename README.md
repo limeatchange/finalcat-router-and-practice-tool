@@ -1,10 +1,10 @@
-# Finalcat Router
+# Finalcat Router and practice tool
 
 <img src="Resources/logo.png" width="120" alt="Finalcat logo">
 
 **A practice tool for guitarists.** Finalcat Router is made mainly for guitar players who don't want to open a DAW and load a project just to play guitar.
 
-A small macOS app that sends one audio input to one audio output. Plug in a USB guitar amp or modeller, such as a Fractal FM3, and hear it through another interface, such as a Scarlett 2i2, without opening a DAW.
+A small macOS app that sends one audio input to one audio output. Plug in a USB guitar amp or modeller, such as a Fractal/Helix/etc., and hear it through another interface, such as your external sound card, without opening a DAW.
 
 [Magyarul](README.hu.md)
 
