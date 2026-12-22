@@ -36,4 +36,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" *.pkg --repo "$GITHUB_REPOSITORY" --title "Finalcat Router $TAG" --generate-notes --draft
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, leaving it unchanged."
+          else
+            gh release create "$TAG" *.pkg --repo "$GITHUB_REPOSITORY" --title "Finalcat Router $TAG" --generate-notes --draft
+          fi
