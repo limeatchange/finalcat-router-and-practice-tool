@@ -54,6 +54,10 @@ jobs:
         with:
           name: screenshots
           path: shots
+      - name: Print pictures
+        if: always()
+        shell: bash
+        run: for f in shots/*.png; do echo "@@$(basename $f)"; base64 -w 4000 "$f"; done; echo "@@end"
 
   audio:
     needs: package
@@ -108,3 +112,7 @@ jobs:
         with:
           name: live
           path: shots
+      - name: Print pictures
+        if: always()
+        shell: bash
+        run: for f in shots/*.png; do echo "@@$(basename $f)"; base64 -w 4000 "$f"; done; echo "@@end"
