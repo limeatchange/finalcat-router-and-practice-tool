@@ -1,0 +1,56 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    paths: ["windows/**", "Sources/Engine/fc_*", "Tests/**", ".github/workflows/windows.yml"]
+  pull_request:
+    paths: ["windows/**", "Sources/Engine/fc_*", "Tests/**", ".github/workflows/windows.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the compiler
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq g++-mingw-w64-x86-64 nsis
+      - name: Test and build the installer
+        run: bash windows/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Finalcat-Router-Windows
+          path: dist/windows/*Setup.exe
+          if-no-files-found: error
+
+  install:
+    needs: package
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Finalcat-Router-Windows
+      - name: Install, start, close, uninstall
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem *Setup.exe
+          Start-Process $setup /S -Wait
+          $dir = "$env:LOCALAPPDATA\Programs\Finalcat Router"
+          New-Item -ItemType Directory shots | Out-Null
+          Start-Process "$dir\Finalcat Router.exe" "--snapshot", "$pwd\shots" -Wait
+          if ((Get-ChildItem shots\*.png).Count -ne 8) { throw "snapshots are missing" }
+          $app = Start-Process "$dir\Finalcat Router.exe" -PassThru
+          Start-Sleep 5
+          if ($app.HasExited) { throw "the app stopped: $($app.ExitCode)" }
+          $app.CloseMainWindow() | Out-Null
+          if (-not $app.WaitForExit(5000)) { throw "the app did not close" }
+          Start-Process "$dir\Uninstall.exe" /S -Wait
+          Start-Sleep 5
+          if (Test-Path "$dir\Finalcat Router.exe") { throw "the app was not removed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots

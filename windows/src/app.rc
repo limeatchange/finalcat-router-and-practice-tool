@@ -1,0 +1,28 @@
+#include <windows.h>
+1 ICON "../res/app.ico"
+10 RCDATA "../res/logo.png"
+11 RCDATA "../res/wordmark.png"
+1 24 "app.manifest"
+1 VERSIONINFO
+FILEVERSION VERSION_COMMAS
+PRODUCTVERSION VERSION_COMMAS
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Finalcat"
+      VALUE "FileDescription", "Finalcat Router"
+      VALUE "FileVersion", VERSION_TEXT
+      VALUE "ProductName", "Finalcat Router"
+      VALUE "ProductVersion", VERSION_TEXT
+      VALUE "LegalCopyright", "MIT License"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
