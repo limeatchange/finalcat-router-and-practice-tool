@@ -33,8 +33,14 @@ struct AboutView: View {
             Brand.wordmark.resizable().interpolation(.high).scaledToFit().frame(height: 34).accessibilityLabel("Finalcat")
             Text("Router").font(.title3.weight(.medium))
             Text(model.t("Verzió: ", "Version ") + version).monospacedDigit().foregroundStyle(.secondary).textSelection(.enabled)
-            Text(model.t("A hangosságmérés az ITU-R BS.1770-4 és az EBU R 128 szerint működik.",
-                         "Loudness is measured to ITU-R BS.1770-4 and EBU R 128."))
+            VStack(spacing: 4) {
+                Link(destination: URL(string: "https://finalcat.sk")!) { Text(verbatim: "finalcat.sk") }
+                Link(destination: URL(string: "mailto:hello@finalcat.sk")!) { Text(verbatim: "hello@finalcat.sk") }
+            }
+            .foregroundStyle(Brand.gold)
+            .padding(.top, 4)
+            Text(model.t("A hangosságmérés az ITU-R BS.1770-4\nés az EBU R 128 szerint működik.",
+                         "Loudness is measured to\nITU-R BS.1770-4 and EBU R 128."))
                 .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.top, 6)
         }
         .padding(.horizontal, 36)

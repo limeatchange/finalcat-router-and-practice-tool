@@ -23,7 +23,7 @@ A small macOS app that sends one audio input to one audio output. Plug in a USB 
 
 You need macOS 13 or later, on Apple silicon or Intel.
 
-**[Download Finalcat-Router-1.2.0.pkg](https://github.com/limeatchange/finalcat-router-and-practice-tool/raw/main/download/Finalcat-Router-1.2.0.pkg)**
+**[Download Finalcat-Router-1.2.1.pkg](https://github.com/limeatchange/finalcat-router-and-practice-tool/raw/main/download/Finalcat-Router-1.2.1.pkg)**
 
 Open it and follow the steps. The app goes to `/Applications/Finalcat Router`. On first launch macOS asks for microphone access; allow it, because that covers every audio input.
 
@@ -57,12 +57,12 @@ You only need this if you want to build the installer yourself. In Terminal:
    ```
 3. Open the installer:
    ```sh
-   open dist/Finalcat-Router-1.2.0.pkg
+   open dist/Finalcat-Router-1.2.1.pkg
    ```
 
 The script runs the tests and writes the installer to `dist/`. To sign it, set `SIGN_APP` and `SIGN_PKG` to your Developer ID certificate names.
 
-Pushing a tag such as `v1.2.0` to GitHub makes the workflow build the installer and attach it to a draft release.
+Pushing a tag such as `v1.2.1` to GitHub makes the workflow build the installer and attach it to a draft release.
 
 ## How it works
 
@@ -79,3 +79,7 @@ Two different devices are joined in a private aggregate device, so CoreAudio cor
 ## License
 
 The code is under the [MIT License](LICENSE). The Finalcat name and logo are not covered by it. Helix is a trademark of Yamaha Guitar Group; Fractal Audio, Focusrite and Scarlett belong to their owners. This project is not affiliated with them.
+
+## Contact
+
+[finalcat.sk](https://finalcat.sk) · [hello@finalcat.sk](mailto:hello@finalcat.sk)

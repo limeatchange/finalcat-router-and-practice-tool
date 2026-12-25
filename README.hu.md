@@ -23,7 +23,7 @@ Kis macOS app, amely egy audio bemenet jelét egy audio kimenetre küldi. Bedugs
 
 macOS 13 vagy újabb kell hozzá, Apple silicon vagy Intel gépen.
 
-**[A Finalcat-Router-1.2.0.pkg letöltése](https://github.com/limeatchange/finalcat-router-and-practice-tool/raw/main/download/Finalcat-Router-1.2.0.pkg)**
+**[A Finalcat-Router-1.2.1.pkg letöltése](https://github.com/limeatchange/finalcat-router-and-practice-tool/raw/main/download/Finalcat-Router-1.2.1.pkg)**
 
 Nyisd meg, és kövesd a lépéseket. Az app ide kerül: `/Applications/Finalcat Router`. Első indításkor a macOS mikrofon-hozzáférést kér; engedélyezd, mert ez minden audio bemenetre vonatkozik.
 
@@ -57,7 +57,7 @@ Csak akkor kell, ha magad akarod elkészíteni a telepítőt. A Terminálban:
    ```
 3. Nyisd meg a telepítőt:
    ```sh
-   open dist/Finalcat-Router-1.2.0.pkg
+   open dist/Finalcat-Router-1.2.1.pkg
    ```
 
 A telepítő a `dist/` mappába kerül. A működés leírása az [angol README-ben](README.md#how-it-works) van.
@@ -65,3 +65,7 @@ A telepítő a `dist/` mappába kerül. A működés leírása az [angol README-
 ## Licenc
 
 A kód [MIT licencű](LICENSE). A Finalcat név és logó nem tartozik alá.
+
+## Kapcsolat
+
+[finalcat.sk](https://finalcat.sk) · [hello@finalcat.sk](mailto:hello@finalcat.sk)

@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION=1.2.0
+VERSION=1.2.1
 ID=com.finalcat.router
 MIN=13.0
 WORK="$(mktemp -d /tmp/finalcat-router.XXXXXX)"

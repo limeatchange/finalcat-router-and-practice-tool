@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- Changed: the app and uninstaller icons now carry a ROUTER label, so they stand apart from other Finalcat apps.
+- Added: website and email address in the About window.
+
 ## 1.2.0
 
 - Fixed: the meters could stutter. They are now drawn on their own thread at 60 updates a second, and Momentary and Short Term move 40 times a second instead of 10.
