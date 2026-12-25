@@ -4,6 +4,7 @@
 
 - Changed: the app and uninstaller icons now carry a ROUTER label, so they stand apart from other Finalcat apps.
 - Added: website and email address in the About window.
+- Added: Windows version (Windows 10 or later, 64-bit) with the same routing, meters and metronome, VST3 effects, and its own installer and uninstaller.
 
 ## 1.2.0
 
