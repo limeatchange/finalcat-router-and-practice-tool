@@ -1,0 +1,110 @@
+name: Windows
+
+on:
+  push:
+    branches: [main, windows-check]
+    paths: ["windows/**", "Sources/Engine/fc_*", "Tests/**", ".github/workflows/windows.yml"]
+  pull_request:
+    paths: ["windows/**", "Sources/Engine/fc_*", "Tests/**", ".github/workflows/windows.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the compiler
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq g++-mingw-w64-x86-64 nsis
+      - name: Test and build the installer
+        run: bash windows/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Finalcat-Router-Windows
+          path: dist/windows/*Setup.exe
+          if-no-files-found: error
+
+  install:
+    needs: package
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Finalcat-Router-Windows
+      - name: Install, start, close, uninstall
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem *Setup.exe
+          Start-Process $setup /S -Wait
+          $dir = "$env:LOCALAPPDATA\Programs\Finalcat Router"
+          New-Item -ItemType Directory shots | Out-Null
+          Start-Process "$dir\Finalcat Router.exe" "--snapshot", "$pwd\shots" -Wait
+          if ((Get-ChildItem shots\*.png).Count -ne 8) { throw "snapshots are missing" }
+          $app = Start-Process "$dir\Finalcat Router.exe" -PassThru
+          Start-Sleep 5
+          if ($app.HasExited) { throw "the app stopped: $($app.ExitCode)" }
+          $app.CloseMainWindow() | Out-Null
+          if (-not $app.WaitForExit(5000)) { throw "the app did not close" }
+          Start-Process "$dir\Uninstall.exe" /S -Wait
+          Start-Sleep 5
+          if (Test-Path "$dir\Finalcat Router.exe") { throw "the app was not removed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots
+
+  audio:
+    needs: package
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Finalcat-Router-Windows
+      - name: Virtual cable
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/LABSN/sound-ci-helpers
+          powershell sound-ci-helpers/windows/setup_sound.ps1 || true
+      - name: Run
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_SoundDevice | Format-Table Name, Status
+          Get-PnpDevice -Class AudioEndpoint | Format-Table FriendlyName, Status
+          Start-Process (Get-ChildItem *Setup.exe) /S -Wait
+          $exe = "$env:LOCALAPPDATA\Programs\Finalcat Router\Finalcat Router.exe"
+          $k = "HKCU:\Software\Finalcat\Router"
+          $in = (Get-PnpDevice -Class AudioEndpoint | ? FriendlyName -like "CABLE Output*" | select -First 1).FriendlyName
+          $out = (Get-PnpDevice -Class AudioEndpoint | ? FriendlyName -like "CABLE In*" | select -First 1).FriendlyName
+          Set-ItemProperty $k InputId x; Set-ItemProperty $k InputName $in
+          Set-ItemProperty $k OutputId x; Set-ItemProperty $k OutputName $out
+          Set-ItemProperty $k InputDB10 -120 -Type DWord
+          Set-ItemProperty $k ShowMeter 1 -Type DWord
+          New-Item -ItemType Directory shots | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($n) {
+            $b = [Windows.Forms.SystemInformation]::VirtualScreen
+            $i = New-Object Drawing.Bitmap $b.Width, $b.Height
+            [Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size)
+            $i.Save("$pwd\shots\$n.png")
+          }
+          foreach ($ex in 0, 1) {
+            Set-ItemProperty $k Exclusive $ex -Type DWord
+            $app = Start-Process $exe -PassThru
+            Start-Sleep 6
+            $ws = New-Object -ComObject WScript.Shell
+            $ws.AppActivate($app.Id) | Out-Null; Start-Sleep 1
+            [Windows.Forms.SendKeys]::SendWait("^k"); Start-Sleep 2
+            $a = $app.TotalProcessorTime.TotalSeconds; Start-Sleep 20; $app.Refresh()
+            "exclusive=$ex CPU % of one core: $(($app.TotalProcessorTime.TotalSeconds - $a) / 20 * 100)  memory MB: $($app.PrivateMemorySize64 / 1MB)  exited: $($app.HasExited)"
+            Shot "live-$ex"
+            $app.CloseMainWindow() | Out-Null
+            if (-not $app.WaitForExit(5000)) { "did not close"; $app.Kill() }
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live
+          path: shots
